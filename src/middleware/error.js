@@ -14,7 +14,7 @@ export const errorHandler = (err, _req, res, _next) => {
     details = { [field]: `This ${field} is already registered` };
   } else if (err.name === 'CastError') { status = 400; message = 'Invalid identifier'; }
   else if (err.name === 'ValidationError') { status = 400; message = 'Validation failed'; }
-  else if (err.name === 'MulterError') { status = 400; message = err.code === 'LIMIT_FILE_SIZE' ? 'Image must be 3MB or smaller' : err.message; }
+  else if (err.name === 'MulterError') { status = 400; message = err.code === 'LIMIT_FILE_SIZE' ? 'File is too large (photos up to 3MB, bills up to 5MB)' : err.message; }
   if (status >= 500) { console.error(err); if (isProd) message = 'Internal server error'; }
   res.status(status).json({ success: false, message, details });
 };

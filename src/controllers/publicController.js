@@ -1,3 +1,4 @@
+import { bonusOverview } from '../utils/bonus.js';
 import Member from '../models/Member.js';
 import Service from '../models/Service.js';
 import Customer from '../models/Customer.js';
@@ -25,6 +26,7 @@ export async function memberOptions(_req, res) {
 }
 
 export async function dashboardStats(_req, res) {
+  const bonus = await bonusOverview();
   const [totalCustomers, independent, totalMembers, activeMembers, totalServices, activeServices, newMessages, recent, recentMessages] = await Promise.all([
     Customer.countDocuments(), Customer.countDocuments({ registrationType: 'independent' }),
     Member.countDocuments(), Member.countDocuments({ status: 'active' }),
@@ -33,5 +35,5 @@ export async function dashboardStats(_req, res) {
     Customer.find().sort({ createdAt: -1 }).limit(6).populate('memberId', 'fullName'),
     ContactMessage.find().sort({ createdAt: -1 }).limit(5),
   ]);
-  res.json({ success: true, stats: { totalCustomers, memberCustomers: totalCustomers - independent, independentCustomers: independent, totalMembers, activeMembers, totalServices, activeServices, newMessages }, recentCustomers: recent, recentMessages });
+  res.json({ success: true, stats: { totalCustomers, memberCustomers: totalCustomers - independent, independentCustomers: independent, totalMembers, activeMembers, totalServices, activeServices, newMessages, bonus }, recentCustomers: recent, recentMessages });
 }

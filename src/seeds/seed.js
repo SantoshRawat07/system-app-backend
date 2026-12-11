@@ -6,11 +6,13 @@ import CompanyContent from '../models/CompanyContent.js';
 import ContactMessage from '../models/ContactMessage.js';
 import { defaultServices } from '../utils/defaultContent.js';
 import { ensureAdmin } from './ensureAdmin.js';
+import { backfillCustomerNumbers } from './companyMembers.js';
 
 // Idempotent. Seeds the admin (from env), default services, and optionally demo members.
 export async function seedAll({ reset = false, demo = false } = {}) {
   if (reset) await Promise.all([Member, Customer, Service, CompanyContent, ContactMessage].map((M) => M.deleteMany({})));
   await ensureAdmin();
+  await backfillCustomerNumbers();
   if (!(await Service.countDocuments())) { await Service.insertMany(defaultServices); console.log('[seed] sample services added'); }
   if (!(await CompanyContent.countDocuments())) await CompanyContent.create({ key: 'main', data: {} });
   if (demo && !(await Member.countDocuments())) {

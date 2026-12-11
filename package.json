@@ -9,7 +9,9 @@
     "dev": "nodemon --watch src src/server.js",
     "dev:memory": "cross-env USE_MEMORY_DB=true SEED_DEMO_DATA=true nodemon --watch src src/server.js",
     "seed": "node src/seeds/seed.js",
-    "seed:reset": "node src/seeds/seed.js --reset"
+    "seed:reset": "node src/seeds/seed.js --reset",
+    "seed:members": "node src/seeds/companyMembers.js",
+    "seed:member-logins": "node src/seeds/memberLogins.js"
   },
   "engines": {
     "node": ">=18.18"

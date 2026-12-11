@@ -4,3 +4,7 @@ node_modules
 uploads/*
 !uploads/.gitkeep
 .mongo-data
+# private customer bills
+private-uploads/
+# private shareholder details
+data/
