@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import dns from 'dns';
 import path from 'path';
 import fs from 'fs';
 import { env } from './env.js';
@@ -15,6 +16,8 @@ export async function connectDB() {
     uri = memServer.getUri('nepali_rasan_kendra');
     console.log('[db] Embedded MongoDB (dev) started, data in .mongo-data');
   }
+  // Some computers report only a local DNS address that refuses the lookup Atlas links need; use public DNS then.
+  if (uri.startsWith('mongodb+srv://') && dns.getServers().every((s) => s === '127.0.0.1')) dns.setServers(['8.8.8.8', '1.1.1.1']);
   mongoose.set('strictQuery', true);
   await mongoose.connect(uri, { serverSelectionTimeoutMS: 8000 });
   console.log('[db] Connected to MongoDB');

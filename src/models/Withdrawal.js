@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 // A request to withdraw the customer's whole available bonus. The money split is fixed when it is requested.
 const schema = new mongoose.Schema(
   {
-    customerId: { type: mongoose.Schema.Types.ObjectId, ref: 'Customer', required: true, index: true },
+    customerId: { type: mongoose.Schema.Types.ObjectId, ref: 'Customer', required: true },
     memberId: { type: mongoose.Schema.Types.ObjectId, ref: 'Member', default: null, index: true },
     // Introducer who earns the member share: a member, or the existing customer whose number the customer joined with.
     referrerId: { type: mongoose.Schema.Types.ObjectId, ref: 'Customer', default: null, index: true },
@@ -21,4 +21,5 @@ const schema = new mongoose.Schema(
 );
 // A customer can only have one open request at a time (also stops double-clicks and parallel requests).
 schema.index({ customerId: 1 }, { unique: true, partialFilterExpression: { status: 'pending' } });
+schema.index({ customerId: 1, createdAt: -1 });
 export default mongoose.model('Withdrawal', schema);
